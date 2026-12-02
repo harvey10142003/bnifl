@@ -21,6 +21,10 @@ COPY . .
 
 # Build with NODE_ENV=production so React/Next bundles prod runtime
 ENV NODE_ENV=production
+# /version 端點的版本碼：Cloud Build 手動版以 _BUILD_ARGS="GIT_SHA=<40碼>" 傳入（見 .claude/ops/cb-sub-manual.yaml）；
+# 沒傳就是 unknown，不影響建置。放在 COPY 之後，只讓 build 層失效，不動 npm ci 快取。
+ARG GIT_SHA=unknown
+ENV GIT_SHA=$GIT_SHA
 RUN npm run build && mkdir -p /app/.next/cache/images
 
 ENV PORT=3000

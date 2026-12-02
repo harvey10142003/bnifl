@@ -1,0 +1,33 @@
+name: Lighthouse CI
+
+# 2026-12-02 補回。原本是 zeabur-deploy.yml 的 lighthouse job（needs: redeploy），
+# 11-04 搬 GCP 時 7740bbb 整檔刪除一併帶走。部署已改 Cloud Build + deploy-sub.sh，
+# 這裡不再接部署流程，直接對正式站跑。門檻沿用 .lighthouserc.json（未改）。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: lighthouse
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Lighthouse CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: './.lighthouserc.json'
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+        env:
+          # 選填：要在 PR/commit 上顯示狀態才需要設 secret LHCI_GITHUB_APP_TOKEN（LHCI GitHub App 的 token）；
+          # 沒設也能跑，只是少了 commit status。
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
