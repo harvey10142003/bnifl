@@ -10,7 +10,8 @@ import { site } from '@/lib/data/site';
 
 export const metadata: Metadata = {
   title: '引薦戰績',
-  description: '富聯白金分會 5 年累計 2.85 億元引薦金額，1240+ 筆真實商業託付。'
+  description: '富聯白金分會 5 年累計 2.85 億元引薦金額，1240+ 筆真實商業託付。',
+  alternates: { canonical: `${site.url}/results` }
 };
 
 export default function ResultsPage() {

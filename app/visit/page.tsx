@@ -10,7 +10,8 @@ import { site } from '@/lib/data/site';
 
 export const metadata: Metadata = {
   title: '預約參訪',
-  description: '線上預約參訪 BNI 富聯白金分會早餐例會，免費體驗 2 小時的高雄商務社交。'
+  description: '線上預約參訪 BNI 富聯白金分會早餐例會，免費體驗 2 小時的高雄商務社交。',
+  alternates: { canonical: `${site.url}/visit` }
 };
 
 const expects = [

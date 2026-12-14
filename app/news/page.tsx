@@ -4,10 +4,12 @@ import { Section } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 import { NewsCard } from '@/components/ui/NewsCard';
 import { news } from '@/lib/data/news';
+import { site } from '@/lib/data/site';
 
 export const metadata: Metadata = {
   title: '最新消息',
-  description: '富聯白金分會主題簡報、會員專訪、活動公告與媒體報導。'
+  description: '富聯白金分會主題簡報、會員專訪、活動公告與媒體報導。',
+  alternates: { canonical: `${site.url}/news` }
 };
 
 const categories = ['全部', '主題簡報', '會員專訪', '活動公告', '媒體報導'] as const;

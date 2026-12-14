@@ -8,6 +8,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { MemberCard } from '@/components/ui/MemberCard';
 import { members, memberBySlug } from '@/lib/data/members';
 import { industries } from '@/lib/data/industries';
+import { site } from '@/lib/data/site';
 
 export function generateStaticParams() {
   return members.map((m) => ({ slug: m.slug }));
@@ -19,7 +20,8 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   if (!m) return { title: '會員' };
   return {
     title: `${m.name}｜${m.company}`,
-    description: m.bio
+    description: m.bio,
+    alternates: { canonical: `${site.url}/members/${m.slug}` }
   };
 }
 

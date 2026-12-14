@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Quote, Sparkles } from 'lucide-react';
@@ -14,6 +15,10 @@ import { successStories } from '@/lib/data/results';
 import { testimonials } from '@/lib/data/testimonials';
 import { memberBySlug } from '@/lib/data/members';
 import { TestimonialCarousel } from '@/components/ui/TestimonialCarousel';
+
+export const metadata: Metadata = {
+  alternates: { canonical: site.url }
+};
 
 export default function HomePage() {
   const featuredMembers = officers.slice(0, 4);

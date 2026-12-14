@@ -9,7 +9,8 @@ import { site } from '@/lib/data/site';
 
 export const metadata: Metadata = {
   title: '聯絡我們',
-  description: '聯絡 BNI 富聯白金分會：例會地點、LINE、Email、電話'
+  description: '聯絡 BNI 富聯白金分會：例會地點、LINE、Email、電話',
+  alternates: { canonical: `${site.url}/contact` }
 };
 
 export default function ContactPage() {

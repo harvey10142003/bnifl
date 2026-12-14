@@ -19,7 +19,8 @@ const ROLE_ICONS: Record<string, LucideIcon> = {
 
 export const metadata: Metadata = {
   title: '關於富聯',
-  description: '認識 BNI 富聯白金分會的故事、領導團隊與例會資訊'
+  description: '認識 BNI 富聯白金分會的故事、領導團隊與例會資訊',
+  alternates: { canonical: `${site.url}/about` }
 };
 
 const values = [

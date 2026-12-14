@@ -8,10 +8,12 @@ import { MemberCard } from '@/components/ui/MemberCard';
 import { MemberSearch } from '@/components/ui/MemberSearch';
 import { members } from '@/lib/data/members';
 import { industries } from '@/lib/data/industries';
+import { site } from '@/lib/data/site';
 
 export const metadata: Metadata = {
   title: '會員專區',
-  description: '富聯白金分會會員產業介紹與專業服務'
+  description: '富聯白金分會會員產業介紹與專業服務',
+  alternates: { canonical: `${site.url}/members` }
 };
 
 function matchSearch(m: (typeof members)[number], q: string) {

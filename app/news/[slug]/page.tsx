@@ -8,6 +8,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { NewsCard } from '@/components/ui/NewsCard';
 import { news, newsBySlug } from '@/lib/data/news';
 import { formatDate } from '@/lib/utils';
+import { site } from '@/lib/data/site';
 
 export function generateStaticParams() {
   return news.map((n) => ({ slug: n.slug }));
@@ -17,7 +18,11 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const params = await props.params;
   const n = newsBySlug(params.slug);
   if (!n) return { title: '消息' };
-  return { title: n.title, description: n.excerpt };
+  return {
+    title: n.title,
+    description: n.excerpt,
+    alternates: { canonical: `${site.url}/news/${n.slug}` }
+  };
 }
 
 export default async function NewsDetailPage(props: { params: Promise<{ slug: string }> }) {
