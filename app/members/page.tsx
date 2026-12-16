@@ -139,6 +139,11 @@ export default async function MembersPage(
           )}
         </div>
       </Section>
+      <div className="container-bnifl py-10 text-center text-sm text-ink-500">
+        想了解這些會員如何合作？請看
+        <Link href="/about" className="mx-1 text-teal-600 underline">關於富聯</Link>
+        的引薦運作方式。
+      </div>
     </>
   );
 }

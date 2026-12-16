@@ -12,6 +12,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { officers } from '@/lib/data/members';
 import { roles, type RoleKey } from '@/lib/data/roles';
 import { site } from '@/lib/data/site';
+import { JsonLd } from '@/components/JsonLd';
 
 const ROLE_ICONS: Record<string, LucideIcon> = {
   Crown, Shield, BookOpen, Wallet, GraduationCap, UserCheck, Users, Calendar
@@ -19,7 +20,7 @@ const ROLE_ICONS: Record<string, LucideIcon> = {
 
 export const metadata: Metadata = {
   title: '關於富聯',
-  description: '認識 BNI 富聯白金分會的故事、領導團隊與例會資訊',
+  description: '認識 BNI 富聯白金分會：分會介紹、BNI 引薦運作方式、每週二晨會資訊、領導團隊與加入流程，歡迎預約參訪。',
   alternates: { canonical: `${site.url}/about` }
 };
 
@@ -37,9 +38,43 @@ const steps = [
   { num: '04', title: '面試與入會', desc: '會員委員會審核產業重疊與背景，通過後入會。' }
 ];
 
+const howItWorks = [
+  { title: '一個產業一席', desc: '同一個專業類別分會內只收一位會員，讓夥伴能放心引薦，不必擔心同業競爭。' },
+  { title: '每週固定例會', desc: '會員每週出席晨會，輪流做簡報、交換引薦與需求，讓大家真正了解彼此的事業。' },
+  { title: '一對一會談', desc: '例會之外，會員之間安排一對一會談，深入了解對方的客戶輪廓與合作方式。' },
+  { title: '引薦與追蹤', desc: '引薦帶著明確對象與需求，並記錄追蹤結果，讓付出與回報都看得見。' }
+];
+
+const faqs = [
+  { q: 'BNI 是什麼？', a: 'BNI（Business Network International）是全球性的商務引薦組織，以「Givers Gain® 付出者收穫」為核心精神，透過固定的分會例會建立信任，讓會員彼此引薦客戶。' },
+  { q: '富聯白金分會的例會何時舉行？', a: `${site.meeting.day} ${site.meeting.time}，以線上 Zoom 方式進行，報名參訪後會寄送連結。` },
+  { q: '第一次參加需要準備什麼？', a: '不需要特別準備，帶著對自己事業的簡短介紹即可。預約參訪後，訪客委員會會事先與您聯繫，說明當天流程。' },
+  { q: '參訪需要費用嗎？', a: '參訪體驗不收費。正式入會的費用與細節，將在申請流程中由會員委員會說明。' },
+  { q: '同一個行業可以有多位會員嗎？', a: '同一分會內，每個專業類別以一席為原則，實際席次以會員委員會審核結果為準。' },
+  { q: '如何加入？', a: '先預約參訪，出席例會後若認同分會理念，由會員提名並提交申請，經會員委員會審核後入會。詳見下方加入流程。' }
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a }
+  }))
+};
+
+const exploreLinks = [
+  { href: '/members', title: '會員專區', desc: '認識各產業的專業會員，依產業類別搜尋合作夥伴。' },
+  { href: '/results', title: '引薦戰績', desc: '看分會的引薦成果與會員合作案例。' },
+  { href: '/news', title: '最新消息', desc: '主題簡報、會員專訪與活動公告。' },
+  { href: '/contact', title: '聯絡我們', desc: '合作邀約、媒體採訪或任何問題，歡迎來信。' }
+];
+
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={faqLd} />
       <PageHero
         eyebrow="ABOUT FULIAN"
         titleLines={['白金能量集結', '高雄商務家庭']}
@@ -100,6 +135,27 @@ export default function AboutPage() {
                   </div>
                   <h3 className="font-sans font-black text-2xl text-ink-900 mb-3">{v.title}</h3>
                   <p className="text-ink-500 text-sm leading-relaxed">{v.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* HOW BNI WORKS */}
+      <Section>
+        <div className="container-bnifl">
+          <SectionHeader
+            eyebrow="HOW BNI WORKS"
+            title="BNI 引薦制度怎麼運作。"
+            description="BNI 不是社交聚會，而是一套讓信任可以累積、引薦可以追蹤的商務流程。"
+          />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {howItWorks.map((h, i) => (
+              <Reveal key={h.title} delay={i * 0.06}>
+                <div className="bg-pearl border border-ink-100 p-8 h-full">
+                  <h3 className="font-sans font-black text-xl text-ink-900 mb-3">{h.title}</h3>
+                  <p className="text-ink-500 text-sm leading-relaxed">{h.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -291,6 +347,43 @@ export default function AboutPage() {
               開始第一步：預約參訪
               <ArrowRight className="h-4 w-4" />
             </Link>
+          </div>
+        </div>
+      </Section>
+      {/* FAQ */}
+      <Section className="bg-pearl-200 cv-auto">
+        <div className="container-bnifl">
+          <SectionHeader eyebrow="FAQ" title="常見問題。" align="center" />
+          <div className="mx-auto max-w-3xl divide-y divide-ink-100 border border-ink-100 bg-pearl">
+            {faqs.map((f) => (
+              <div key={f.q} className="p-6 lg:p-8">
+                <h3 className="font-sans font-black text-lg text-ink-900 mb-2">{f.q}</h3>
+                <p className="text-ink-500 text-sm leading-relaxed">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* EXPLORE */}
+      <Section className="cv-auto">
+        <div className="container-bnifl">
+          <SectionHeader eyebrow="EXPLORE" title="繼續認識富聯。" />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {exploreLinks.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="block border border-ink-100 hover:border-platinum-400 transition-colors bg-pearl p-8 h-full"
+              >
+                <h3 className="font-sans font-black text-xl text-ink-900 mb-3">{l.title}</h3>
+                <p className="text-ink-500 text-sm leading-relaxed mb-4">{l.desc}</p>
+                <span className="inline-flex items-center gap-2 text-sm text-teal-600">
+                  前往
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </Section>

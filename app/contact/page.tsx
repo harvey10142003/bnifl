@@ -97,6 +97,9 @@ export default function ContactPage() {
                 預約參訪
                 <ArrowRight className="h-4 w-4" />
               </Link>
+              <Link href="/about" className="mt-4 block text-center text-sm text-teal-300 hover:text-pearl">
+                先認識關於富聯
+              </Link>
             </div>
           </div>
 

@@ -165,6 +165,12 @@ export default function ResultsPage() {
               >
                 認識會員
               </Link>
+              <Link
+                href="/about"
+                className="btn border border-pearl/30 text-pearl hover:bg-pearl hover:text-ink-900"
+              >
+                關於富聯
+              </Link>
             </div>
           </Reveal>
         </div>

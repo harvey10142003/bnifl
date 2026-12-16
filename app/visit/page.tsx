@@ -170,6 +170,11 @@ export default function VisitPage() {
               還在猶豫？讓 LINE 來幫你預約。
             </h2>
             <p className="mt-6 text-ink-200">直接掃 QR Code 或點擊加入，由訪客委員會即時為您服務。</p>
+            <p className="mt-4 text-sm text-ink-300">
+              想先了解 BNI 運作方式？請看
+              <Link href="/about" className="underline text-teal-300 hover:text-pearl mx-1">關於富聯</Link>
+              的介紹與常見問題。
+            </p>
             <div className="mt-10">
               <a href={site.contact.lineUrl} className="btn-platinum" target="_blank" rel="noopener">
                 <MessageCircle className="h-4 w-4" />
